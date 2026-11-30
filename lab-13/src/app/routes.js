@@ -9,9 +9,6 @@ import MoviePage from '../routes/movie/MoviePage.jsx'
 import MoviesPage from '../routes/movies/MoviesPage.jsx'
 import SchedulePage from '../routes/schedule/SchedulePage.jsx'
 
-// Маршрути сайту: масив об'єктів маршрутів React Router, з якого
-// App.jsx створює роутер. Сторінки — компоненти в `Component`, тож цей
-// файл обходиться без JSX.
 export const routes = [
   {
     path: '/',

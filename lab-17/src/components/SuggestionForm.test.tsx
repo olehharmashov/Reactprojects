@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../../tests/axe'
 import { SuggestionForm } from './SuggestionForm'
+import type { Suggestion } from '../types'
 
 describe('SuggestionForm', () => {
   it('позначає порожні поля невалідними й пов’язує їх з описами помилок', async () => {
@@ -25,7 +26,9 @@ describe('SuggestionForm', () => {
 
   it('не надсилає форму без автора', async () => {
     const user = userEvent.setup()
-    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const onSubmit = vi
+      .fn<(suggestion: Suggestion) => Promise<void>>()
+      .mockResolvedValue(undefined)
     render(<SuggestionForm onSubmit={onSubmit} />)
 
     await user.type(screen.getByLabelText('Назва'), 'Космос')
@@ -37,7 +40,9 @@ describe('SuggestionForm', () => {
 
   it('надсилає заповнені поля й показує подяку', async () => {
     const user = userEvent.setup()
-    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const onSubmit = vi
+      .fn<(suggestion: Suggestion) => Promise<void>>()
+      .mockResolvedValue(undefined)
     render(<SuggestionForm onSubmit={onSubmit} />)
 
     await user.type(screen.getByLabelText('Назва'), 'Космос')

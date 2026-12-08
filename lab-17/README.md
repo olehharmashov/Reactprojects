@@ -1,7 +1,7 @@
 # ЛР-17. Тестування React-компонентів і TypeScript
 
 Стартовий проєкт лабораторної роботи № 17 курсу «Розробка вебзастосунків на
-React»: застосунок «Бібліотека» на JavaScript.
+React»: застосунок «Бібліотека» на TypeScript.
 Інструкція: https://denysmatsevych.github.io/web-development-2026/react/labs/lab-17/
 
 Каталог з дванадцяти книжок приходить з навчального сервера. Над ним — пошук
@@ -30,8 +30,8 @@ Worker (MSW) у браузері: вона реєструє Service Worker — �
 
 ## Що вже є
 
-- `src/` — застосунок: `App.jsx`, `api/books.js` (запити), `hooks/useBooks.js`
-  (стан запиту каталогу), `filterBooks.js` (пошук і жанр), `genres.js`
+- `src/` — застосунок: `App.tsx`, `api/books.ts` (запити), `hooks/useBooks.ts`
+  (стан запиту каталогу), `filterBooks.ts` (пошук і жанр), `genres.ts`
   (назви жанрів) і `components/` (`BookFilters`, `BookList`, `BookCard`,
   `SuggestionForm`);
 - `server/` — навчальний сервер;
@@ -59,10 +59,10 @@ Worker (MSW) у браузері: вона реєструє Service Worker — �
 - `npm run check:tests`: ваші тести на справжньому коді й на кожній зламаній
   версії; приблизно 20–30 с
 - `npm run test:given`: готовий тест `tests/api.test.ts` до кроку 5
-  Завдання 2; до цього кроку він не проходить
+  Завдання 2
+- `npm run typecheck`: перевірка типів TypeScript
+- `npm run test:types`: готові тести типів із `tests/types.test-d.tsx`
 - `npm run lint`: ESLint
 - `npm run format:check`: перевірка форматування Prettier
 - `npm run build`: production-збірка в `dist/`
 - `npm run preview`: сервер для збірки з `dist/`
-
-Команди `npm run typecheck` і `npm run test:types` ви додасте в Завданні 2.
